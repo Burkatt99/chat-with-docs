@@ -58,7 +58,7 @@ When you ask a question:
 **1. Clone the repository**
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Burkatt99/chat-with-docs.git
 cd chat-with-docs
 ```
 
@@ -253,10 +253,10 @@ Full test coverage across three layers:
 - **E2E tests** (Playwright) for critical user flows: upload → chat → delete
 
 ## Results
-![Documets List](./public/1.png)
+![Documets List](./public/img/1.png)
 
-![Upload doc](./public/2.png)
+![Upload doc](./public/img/2.png)
 
-![Chat Area](./public/3.png)
+![Chat Area](./public/img/3.png)
 
-![Result Answer](./public/4.png)
+![Result Answer](./public/img/4.png)
