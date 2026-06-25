@@ -44,6 +44,44 @@ When you ask a question:
 
 ---
 
+## Architecture 
+
+┌──────────────┐
+│   Frontend   │  (Next.js Chat UI)
+└──────┬───────┘
+       │
+       ▼
+┌──────────────┐
+│  API Route   │  (/api/chat)
+└──────┬───────┘
+       │
+       ▼
+┌────────────────────┐
+│ Embedding Layer    │  OpenAI Embeddings
+└──────┬─────────────┘
+       │
+       ▼
+┌────────────────────┐
+│ Vector DB          │  ChromaDB
+│ (Similarity Search)│
+└──────┬─────────────┘
+       │
+       ▼
+┌────────────────────┐
+│ Context Builder    │  Top-K chunks → prompt
+└──────┬─────────────┘
+       │
+       ▼
+┌────────────────────┐
+│ LLM (GPT-4o-mini)  │  Answer generation
+└──────┬─────────────┘
+       │
+       ▼
+┌──────────────┐
+│  Response    │  + Sources metadata
+└──────────────┘
+
+---
 ## Getting Started
 
 ### Prerequisites
