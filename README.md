@@ -46,20 +46,15 @@ When you ask a question:
 
 ## Architecture 
 
-flowchart TD
-    UI[Frontend: Next.js Chat UI] --> API[API Route /api/chat]
-
+```mermaid
+graph TD;
     API --> EMB[Embedding Layer<br/>OpenAI Embeddings]
     EMB --> VDB[Vector DB<br/>ChromaDB]
-
     VDB --> RET[Similarity Search<br/>Top-K retrieval]
-
     RET --> CTX[Context Builder<br/>chunk → prompt]
-
     CTX --> LLM[LLM: GPT-4o-mini<br/>Answer generation]
-
     LLM --> RES[Response<br/>+ Sources metadata]
-
+```
 ---
 ## Getting Started
 
