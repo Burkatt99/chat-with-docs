@@ -12,8 +12,8 @@ The application is built around a **RAG (Retrieval-Augmented Generation)** pipel
 
 When you upload a document, the following happens:
 
-1. **Parsing** — the document is parsed based on its format (PDF via `unpdf`, DOCX via `mammoth`, TXT/MD natively)
-2. **Chunking** — the extracted text is split into overlapping chunks (~1000 characters with 200 character overlap) using LangChain's `RecursiveCharacterTextSplitter`, which intelligently splits by paragraphs, then sentences, then words
+1. **Parsing** — the document is parsed based on its format (PDF via `pdf-parse`, DOCX via `mammoth`, TXT/MD natively)
+2. **Chunking** — the extracted text is split into overlapping chunks (~500 characters with 50 character overlap) using LangChain's `RecursiveCharacterTextSplitter`, which intelligently splits by paragraphs, then sentences, then words
 3. **Embedding** — each chunk is converted into a vector (array of 1536 numbers) using OpenAI's `text-embedding-3-small` model. Similar text produces similar vectors
 4. **Storage** — chunks and their vectors are stored in ChromaDB with metadata (document ID, document name)
 
